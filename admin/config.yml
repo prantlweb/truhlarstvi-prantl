@@ -1,0 +1,57 @@
+backend:
+  name: github
+  repo: prantlweb/truhlarstvi-prantl
+  branch: main
+  # base_url doplníme v dalším kroku (přihlašování přes GitHub)
+
+site_url: https://truhlarstvi-prantl.prantlweb.workers.dev
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: web
+    label: Web
+    files:
+      - name: gallery
+        label: Galerie (slideshow)
+        file: content/gallery.json
+        fields:
+          - label: Fotografie
+            name: photos
+            widget: list
+            label_singular: fotografie
+            hint: "Fotky přidáte tlačítkem dole, pořadí měníte přetažením, smazat lze křížkem. Doporučená velikost: šířka 1200–1600 px, do 300 kB."
+            fields:
+              - { label: Fotografie, name: image, widget: image, choose_url: false }
+              - { label: Popis fotky (pro nevidomé a Google), name: alt, widget: string, required: false }
+
+      - name: texts
+        label: Texty
+        file: content/site.json
+        fields:
+          - { label: Hlavní nadpis, name: title, widget: string }
+          - { label: Úvodní text, name: intro, widget: text }
+          - { label: Nadpis galerie, name: gallery_title, widget: string }
+          - { label: Text pod nadpisem galerie, name: gallery_text, widget: text }
+          - { label: Nadpis kontaktu, name: contact_title, widget: string }
+          - { label: Název firmy v patičce, name: footer_name, widget: string }
+
+      - name: contact
+        label: Kontakty
+        file: content/contact.json
+        fields:
+          - { label: E-mail, name: email, widget: string }
+          - { label: Telefon, name: phone, widget: string, hint: "Např. +420 737 171 580" }
+          - { label: Adresa, name: address, widget: text, hint: "Každý řádek na nový řádek." }
+          - { label: Pracovní doba, name: hours, widget: string }
+          - { label: IČ, name: ico, widget: string }
+          - { label: DIČ, name: dic, widget: string }
+
+      - name: media
+        label: Animace
+        file: content/media.json
+        fields:
+          - { label: Úvodní animace (logo se stromem), name: hero_image, widget: image, choose_url: false, media_folder: /images/animations, public_folder: /images/animations }
+          - { label: Animace kladivo, name: hammer_image, widget: image, choose_url: false, media_folder: /images/animations, public_folder: /images/animations }
+          - { label: Animace pily, name: saws_image, widget: image, choose_url: false, media_folder: /images/animations, public_folder: /images/animations }
