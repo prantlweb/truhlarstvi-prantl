@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truhlářství Prantl s. r. o. — nábytek na míru</title>
+  <meta name="description" content="Truhlářství Prantl s. r. o. (Karel Prantl) — výroba nábytku na míru, návrh, doprava a montáž. Batelov, Vysočina.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="Truhlářství Prantl s. r. o.">
+  <meta property="og:description" content="Výroba nábytku na míru — návrh, doprava a montáž.">
+  <!-- Až budete mít doménu, doplňte:
+  <meta property="og:url" content="https://TVOJEDOMENA.cz/">
+  <meta property="og:image" content="https://TVOJEDOMENA.cz/images/og.jpg">
+  -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    .heading {
+      font-family: "IBM Plex Serif", serif;
+      font-size: 2em;
+      text-align: center;
+      color: #333;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      padding: 0 clamp(16px, 10vw, 5cm);
+    }
+
+    .paragraph {
+      font-family: "IBM Plex Serif", serif;
+      font-size: 30px;
+      text-align: center;
+      color: #333;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      padding: 0 clamp(16px, 10vw, 5cm);
+    }
+
+    .pre {
+      white-space: pre-line;
+    }
+
+    .responsive-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+
+    #heroImg {
+      width: 60%;                /* ← velikost stromu */
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .small-gif {
+      width: 50%;
+      height: auto;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .button {
+      font-family: "IBM Plex Serif", serif;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 25px;
+      margin: 4px 2px;
+      transition: background-color 0.4s, color 0.4s;
+      cursor: pointer;
+    }
+
+    .button1,
+    .button2 {
+      background-color: white;
+      color: black;
+      border: 2px solid #4f7342;
+    }
+
+    .button1:hover,
+    .button2:hover {
+      background-color: #4f7342;
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      .heading {
+        font-size: 28px;
+        margin-top: 20px;
+      }
+
+      .paragraph {
+        font-size: 20px;
+      }
+
+      .button {
+        font-size: 20px;
+        padding: 6px 12px;
+      }
+    }
+
+    /* ===== SLIDESHOW GALLERY ===== */
+    .gal {
+      --gap: 14px;
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      background: #fff;
+      outline: none;
+    }
+
+    .gal-view {
+      position: relative;
+      width: 100%;
+      height: min(56.25vw, 70vh, 675px);
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .gal-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      gap: var(--gap);
+      transition: transform .45s ease;
+    }
+
+    .gal-track.no-anim {
+      transition: none;
+    }
+
+    .gal-slide {
+      flex: 0 0 auto;
+      height: 100%;
+      opacity: .35;
+      transition: opacity .3s;
+      cursor: pointer;
+    }
+
+    .gal-slide.cur {
+      opacity: 1;
+      cursor: zoom-in;
+    }
+
+    .gal-slide img {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      aspect-ratio: auto 3 / 2;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .gal-arrow {
+      position: absolute;
+      top: 50%;
+      width: 46px;
+      height: 46px;
+      margin-top: -23px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #333;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .9);
+      color: #333;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .gal-arrow:hover {
+      background: #fff;
+    }
+
+    .gal-arrow:focus-visible {
+      outline: 3px solid #4f7342;
+      outline-offset: 2px;
+    }
+
+    .gal-arrow svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .gal-prev {
+      left: 8px;
+    }
+
+    .gal-next {
+      right: 8px;
+    }
+
+    .gal-count {
+      text-align: center;
+      font-family: "IBM Plex Serif", serif;
+      font-size: 16px;
+      margin-top: 8px;
+      color: #333;
+    }
+
+    /* Fullscreen slideshow */
+    .gal-full {
+      --gap: 0px;
+      max-width: none;
+      margin: 0;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gal-full .gal-view {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+    }
+
+    .gal-full .gal-slide {
+      flex: 0 0 100%;
+    }
+
+    .gal-full .gal-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .gal-full .gal-slide.cur {
+      cursor: zoom-out;
+    }
+
+    .gal-full .gal-arrow {
+      background: rgba(0, 0, 0, .5);
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .gal-full .gal-arrow:hover {
+      background: rgba(50, 50, 50, .8);
+    }
+
+    .gal-full .gal-count {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      margin: 0;
+      color: #fff;
+      text-shadow: 0 0 4px #000;
+      pointer-events: none;
+    }
+
+    .gal-pseudo {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gal-track,
+      .gal-slide {
+        transition: none;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 4px;
+      background-color: white;
+      color: #4f7342;
+      font-family: "IBM Plex Serif", serif;
+      margin-top: auto;
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body id="top">
+
+  <nav aria-label="Hlavní navigace">
+    <a class="button button1" href="#galerie">Galerie</a>
+    <a class="button button2" href="#kontakt">Kontakt</a>
+  </nav>
+
+  <noscript>
+    <p class="paragraph">Pro zobrazení obsahu stránky prosím povolte JavaScript.</p>
+  </noscript>
+
+  <p class="paragraph" id="loadError" hidden>
+    Obsah se nepodařilo načíst. Zkuste prosím stránku obnovit.
+  </p>
+
+  <img
+    id="heroImg"
+    alt="Logo Truhlářství Prantl s. r. o. — strom z letokruhů"
+    class="responsive-img"
+    width="1440"
+    height="1100"
+    fetchpriority="high"
+  >
+
+  <h1 class="heading" id="siteTitle"></h1>
+
+  <p class="paragraph pre" id="siteIntro"></p>
+
+  <img
+    id="hammerImg"
+    alt=""
+    class="responsive-img small-gif"
+    width="1440"
+    height="500"
+    loading="lazy"
+    decoding="async"
+  >
+
+  <div id="galerie">
+    <h2 class="heading" id="galleryTitle"></h2>
+  </div>
+
+  <p class="paragraph pre" id="galleryText"></p>
+
+  <br>
+
+  <!-- Slideshow -->
+  <div
+    class="gal"
+    id="gal"
+    tabindex="0"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Galerie vybraných zakázek"
+  >
+    <div class="gal-view">
+      <div class="gal-track" id="galTrack"></div>
+
+      <button
+        class="gal-arrow gal-prev"
+        id="galPrev"
+        type="button"
+        aria-label="Předchozí fotografie"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button
+        class="gal-arrow gal-next"
+        id="galNext"
+        type="button"
+        aria-label="Další fotografie"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5l7 7-7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div
+      class="gal-count"
+      id="galCount"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+  </div>
+
+  <div id="kontakt">
+    <h2 class="heading" id="contactTitle"></h2>
+  </div>
+
+  <p class="paragraph">
+    E-mail:<br>
+    <a id="emailLink" href="#"></a>
+    <br>
+    Telefon:<br>
+    <a id="phoneLink" href="#"></a>
+  </p>
+
+  <p class="paragraph pre" id="addressBlock"></p>
+
+  <img
+    id="sawsImg"
+    alt=""
+    class="responsive-img small-gif"
+    width="1440"
+    height="400"
+    loading="lazy"
+    decoding="async"
+  >
+
+  <footer>
+    <p>
+      <span id="footerName"></span> —
+      <span id="footerYear"></span> —
+      <a href="#top">Zpět na začátek</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      /* Pevná mezera za jednopísmennými předložkami (česká typografie). */
+      function typo(s) {
+        s = String(s || "");
+        var re = /(^|\s)([ksvzaiouKSVZAIOU])\s+/g;
+        s = s.replace(re, "$1$2\u00A0");
+        return s.replace(re, "$1$2\u00A0");
+      }
+
+      function setText(id, text, withTypo) {
+        $(id).textContent = withTypo ? typo(text) : String(text || "");
+      }
+
+      function load(url) {
+        return fetch(url, { cache: "no-cache" }).then(function (r) {
+          if (!r.ok) throw new Error(url + " → " + r.status);
+          return r.json();
+        });
+      }
+
+      function fail(err) {
+        console.error(err);
+        $("loadError").hidden = false;
+      }
+
+      /* ===== Obsah ze souborů v /content ===== */
+
+      load("content/site.json").then(function (d) {
+        setText("siteTitle", d.title, true);
+        setText("siteIntro", d.intro, true);
+        setText("galleryTitle", d.gallery_title, true);
+        setText("galleryText", d.gallery_text, true);
+        setText("contactTitle", d.contact_title, true);
+        setText("footerName", d.footer_name, false);
+      }).catch(fail);
+
+      load("content/contact.json").then(function (c) {
+        var mail = $("emailLink");
+        mail.textContent = c.email;
+        mail.href = "mailto:" + c.email;
+
+        var tel = $("phoneLink");
+        tel.textContent = c.phone;
+        tel.href = "tel:" + String(c.phone).replace(/[^\d+]/g, "");
+
+        $("addressBlock").textContent =
+          "Sídlo + provozovna:\n" + c.address +
+          "\nPracovní doba: " + c.hours +
+          "\nIČ: " + c.ico +
+          "\nDIČ: " + c.dic;
+      }).catch(fail);
+
+      load("content/media.json").then(function (m) {
+        $("heroImg").src = m.hero_image;
+        $("hammerImg").src = m.hammer_image;
+        $("sawsImg").src = m.saws_image;
+      }).catch(fail);
+
+      load("content/gallery.json").then(function (g) {
+        initGallery(g.photos || []);
+      }).catch(fail);
+
+      $("footerYear").textContent = new Date().getFullYear();
+
+      /* ===== Slideshow ===== */
+
+      function initGallery(PHOTOS) {
+        var gal = $("gal");
+        var view = gal.querySelector(".gal-view");
+        var track = $("galTrack");
+        var count = $("galCount");
+
+        var slides = [];
+        var cur = 0;
+        var lastSwipe = 0;
+        var sx = null;
+        var sy = null;
+        var pseudoFullscreen = false;
+
+        if (!PHOTOS.length) {
+          gal.style.display = "none";
+          return;
+        }
+
+        function placeholder(name) {
+          var safeName = String(name)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+          var svg =
+            '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800">' +
+            '<rect width="100%" height="100%" fill="#ddd"/>' +
+            '<text x="50%" y="50%" font-family="sans-serif" font-size="36" ' +
+            'fill="#666" text-anchor="middle">' +
+            safeName +
+            ' not found</text></svg>';
+
+          return "data:image/svg+xml;charset=utf-8," +
+            encodeURIComponent(svg);
+        }
+
+        function layout(animate) {
+          var slide = slides[cur];
+          if (!slide) return;
+
+          var vw = view.clientWidth;
+
+          slides.forEach(function (item) {
+            item.style.maxWidth = vw + "px";
+          });
+
+          if (!animate) {
+            track.classList.add("no-anim");
+          }
+
+          var offset =
+            Math.round((vw - slide.offsetWidth) / 2 - slide.offsetLeft);
+
+          track.style.transform = "translateX(" + offset + "px)";
+
+          if (!animate) {
+            void track.offsetWidth;
+            track.classList.remove("no-anim");
+          }
+        }
+
+        PHOTOS.forEach(function (photo, i) {
+          var src = photo.image;
+
+          var slide = document.createElement("div");
+          slide.className = "gal-slide";
+          slide.dataset.i = i;
+
+          var img = new Image();
+          img.alt = photo.alt || ("Fotografie " + (i + 1));
+          img.draggable = false;
+
+          if (i > 1) {
+            img.loading = "lazy";
+          }
+
+          img.onload = function () {
+            layout(false);
+          };
+
+          img.onerror = function () {
+            if (img.dataset.fallbackUsed) return;
+            img.dataset.fallbackUsed = "true";
+            img.onerror = null;
+            img.src = placeholder(src);
+          };
+
+          img.src = src;
+          slide.appendChild(img);
+          track.appendChild(slide);
+          slides.push(slide);
+        });
+
+        function show(i, animate) {
+          var n = slides.length;
+          cur = (i + n) % n;
+
+          slides.forEach(function (slide, k) {
+            slide.classList.toggle("cur", k === cur);
+            slide.setAttribute("aria-current", k === cur ? "true" : "false");
+          });
+
+          count.textContent = (cur + 1) + " / " + n;
+          layout(animate !== false);
+        }
+
+        function next() {
+          show(cur + 1);
+        }
+
+        function prev() {
+          show(cur - 1);
+        }
+
+        show(0, false);
+
+        window.addEventListener("resize", function () {
+          layout(false);
+        });
+
+        /* Fullscreen support */
+        function realFS() {
+          return (
+            document.fullscreenElement === gal ||
+            document.webkitFullscreenElement === gal
+          );
+        }
+
+        function isFS() {
+          return realFS() || pseudoFullscreen;
+        }
+
+        function syncFS() {
+          gal.classList.toggle("gal-full", isFS());
+
+          if (isFS()) {
+            gal.style.height = "100%";
+          } else {
+            gal.style.height = "";
+          }
+
+          layout(false);
+          requestAnimationFrame(function () {
+            layout(false);
+          });
+        }
+
+        function enterFS() {
+          try {
+            if (gal.requestFullscreen) {
+              var promise = gal.requestFullscreen();
+              if (promise && promise.catch) {
+                promise.catch(function () {
+                  enterPseudoFS();
+                });
+              }
+            } else if (gal.webkitRequestFullscreen) {
+              gal.webkitRequestFullscreen();
+            } else {
+              enterPseudoFS();
+            }
+          } catch (e) {
+            enterPseudoFS();
+          }
+        }
+
+        function enterPseudoFS() {
+          pseudoFullscreen = true;
+          gal.classList.add("gal-pseudo", "gal-full");
+          gal.style.height = "100%";
+          syncFS();
+        }
+
+        function exitFS() {
+          try {
+            if (pseudoFullscreen) {
+              pseudoFullscreen = false;
+              gal.classList.remove("gal-pseudo", "gal-full");
+              gal.style.height = "";
+              syncFS();
+            } else if (
+              document.fullscreenElement ||
+              document.webkitFullscreenElement
+            ) {
+              var exit = document.exitFullscreen ||
+                document.webkitExitFullscreen;
+
+              if (exit) {
+                var promise = exit.call(document);
+                if (promise && promise.catch) {
+                  promise.catch(function () {});
+                }
+              }
+            }
+          } catch (e) {
+            pseudoFullscreen = false;
+            gal.classList.remove("gal-pseudo", "gal-full");
+            gal.style.height = "";
+            syncFS();
+          }
+        }
+
+        document.addEventListener("fullscreenchange", syncFS);
+        document.addEventListener("webkitfullscreenchange", syncFS);
+
+        /* Klik na aktuální fotku = celá obrazovka,
+           klik na sousední fotku = posun. */
+        track.addEventListener("click", function (e) {
+          if (Date.now() - lastSwipe < 350) return;
+
+          var slide = e.target.closest(".gal-slide");
+          if (!slide) return;
+
+          var k = Number(slide.dataset.i);
+
+          if (k === cur) {
+            if (isFS()) {
+              exitFS();
+            } else {
+              enterFS();
+            }
+          } else if (k === (cur + 1) % slides.length) {
+            next();
+          } else if (k === (cur - 1 + slides.length) % slides.length) {
+            prev();
+          } else {
+            show(k);
+          }
+        });
+
+        $("galPrev").addEventListener("click", prev);
+        $("galNext").addEventListener("click", next);
+
+        /* Swipe */
+        view.addEventListener("pointerdown", function (e) {
+          sx = e.clientX;
+          sy = e.clientY;
+        });
+
+        view.addEventListener("pointerup", function (e) {
+          if (sx === null || sy === null) return;
+
+          var dx = e.clientX - sx;
+          var dy = e.clientY - sy;
+
+          sx = null;
+          sy = null;
+
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            lastSwipe = Date.now();
+            if (dx < 0) {
+              next();
+            } else {
+              prev();
+            }
+          }
+        });
+
+        view.addEventListener("pointercancel", function () {
+          sx = null;
+          sy = null;
+        });
+
+        /* Klávesnice */
+        document.addEventListener("keydown", function (e) {
+          if (!(isFS() || gal.contains(document.activeElement))) return;
+
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            next();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            prev();
+          } else if (e.key === "Escape" && pseudoFullscreen) {
+            exitFS();
+          }
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

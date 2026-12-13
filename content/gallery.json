@@ -1,0 +1,12 @@
+{
+  "photos": [
+    { "image": "/images/uploads/web1.jpg", "alt": "" },
+    { "image": "/images/uploads/web2.jpg", "alt": "" },
+    { "image": "/images/uploads/web3.jpg", "alt": "" },
+    { "image": "/images/uploads/web4.jpg", "alt": "" },
+    { "image": "/images/uploads/web5.jpg", "alt": "" },
+    { "image": "/images/uploads/web6.jpg", "alt": "" },
+    { "image": "/images/uploads/web7.jpg", "alt": "" },
+    { "image": "/images/uploads/web8.jpg", "alt": "" }
+  ]
+}
