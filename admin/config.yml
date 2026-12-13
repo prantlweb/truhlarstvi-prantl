@@ -2,7 +2,8 @@ backend:
   name: github
   repo: prantlweb/truhlarstvi-prantl
   branch: main
-  # base_url doplníme v dalším kroku (přihlašování přes GitHub)
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.prantlweb.workers.dev
 
 site_url: https://truhlarstvi-prantl.prantlweb.workers.dev
 
