@@ -33,7 +33,7 @@ collections:
           - { label: Hlavní nadpis, name: title, widget: string }
           - { label: Úvodní text, name: intro, widget: text }
           - { label: Nadpis galerie, name: gallery_title, widget: string }
-          - { label: Text pod nadpisem galerie, name: gallery_text, widget: text }
+          - { label: Text pod nadpisem galerie, name: gallery_text, widget: text, required: false }
           - { label: Nadpis kontaktu, name: contact_title, widget: string }
           - { label: Název firmy v patičce, name: footer_name, widget: string }
 
